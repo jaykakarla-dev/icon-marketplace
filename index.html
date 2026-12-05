@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucide Icons Gallery — 1,745 Icons</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f0f13;
+            color: #e4e4e7;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(15, 15, 19, 0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding: 16px 28px;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header .count-badge {
+            background: rgba(167, 139, 250, 0.15);
+            color: #a78bfa;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid rgba(167, 139, 250, 0.2);
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 14px 10px 40px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            color: #e4e4e7;
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .search-box input:focus {
+            border-color: rgba(167, 139, 250, 0.5);
+            background: rgba(255,255,255,0.08);
+            box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.1);
+        }
+
+        .search-box::before {
+            content: "🔍";
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+            opacity: 0.5;
+        }
+
+        /* Color Slider */
+        .color-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .color-control label {
+            font-size: 12px;
+            color: #71717a;
+            white-space: nowrap;
+        }
+
+        .color-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 120px;
+            height: 8px;
+            border-radius: 4px;
+            background: linear-gradient(to right,
+                hsl(0,90%,65%),
+                hsl(30,90%,65%),
+                hsl(60,90%,65%),
+                hsl(120,90%,65%),
+                hsl(180,90%,65%),
+                hsl(210,90%,65%),
+                hsl(240,90%,65%),
+                hsl(270,90%,65%),
+                hsl(300,90%,65%),
+                hsl(330,90%,65%),
+                hsl(360,90%,65%)
+            );
+            outline: none;
+            cursor: pointer;
+        }
+
+        .color-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid rgba(0,0,0,0.3);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+            cursor: pointer;
+        }
+
+        .color-slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid rgba(0,0,0,0.3);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+            cursor: pointer;
+        }
+
+        .color-preview {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            border: 2px solid rgba(255,255,255,0.15);
+            transition: background 0.15s ease;
+        }
+
+        .color-reset {
+            padding: 4px 10px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 6px;
+            color: #71717a;
+            font-size: 11px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s ease;
+        }
+
+        .color-reset:hover { background: rgba(255,255,255,0.1); color: #e4e4e7; }
+
+        .size-controls {
+            display: flex;
+            gap: 4px;
+        }
+
+        .size-btn {
+            padding: 8px 14px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 8px;
+            color: #a1a1aa;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .size-btn:hover { background: rgba(255,255,255,0.1); color: #e4e4e7; }
+        .size-btn.active {
+            background: rgba(167, 139, 250, 0.15);
+            border-color: rgba(167, 139, 250, 0.3);
+            color: #a78bfa;
+        }
+
+        /* Layout */
+        .app-layout {
+            display: flex;
+            height: 100vh;
+            padding-top: 110px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            min-width: 220px;
+            background: rgba(20, 20, 26, 0.95);
+            border-right: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .sidebar-header {
+            padding: 16px 16px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #52525b;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .sidebar-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 6px 8px;
+        }
+
+        .sidebar-list::-webkit-scrollbar { width: 4px; }
+        .sidebar-list::-webkit-scrollbar-track { background: transparent; }
+        .sidebar-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 4px; }
+
+        .cat-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #a1a1aa;
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+
+        .cat-item:hover {
+            background: rgba(255,255,255,0.05);
+            color: #e4e4e7;
+        }
+
+        .cat-item.active {
+            background: rgba(96, 165, 250, 0.12);
+            color: #60a5fa;
+            font-weight: 500;
+        }
+
+        .cat-item .cat-count {
+            font-size: 11px;
+            color: #52525b;
+            background: rgba(255,255,255,0.04);
+            padding: 2px 8px;
+            border-radius: 10px;
+            min-width: 28px;
+            text-align: center;
+        }
+
+        .cat-item.active .cat-count {
+            background: rgba(96, 165, 250, 0.15);
+            color: #60a5fa;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content::-webkit-scrollbar { width: 6px; }
+        .main-content::-webkit-scrollbar-track { background: transparent; }
+        .main-content::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 4px; }
+
+        .results-info {
+            padding: 10px 24px;
+            font-size: 12px;
+            color: #71717a;
+            flex-shrink: 0;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            gap: 4px;
+            padding: 4px 24px 60px;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+        }
+
+        .grid.size-sm { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
+        .grid.size-md { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+        .grid.size-lg { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+
+        .icon-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 8px 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            gap: 6px;
+        }
+
+        .icon-card:hover {
+            background: rgba(255,255,255,0.06);
+            transform: translateY(-2px);
+        }
+
+        .icon-card:active {
+            transform: scale(0.97);
+        }
+
+        /* Download Button */
+        .download-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            background: rgba(52, 211, 153, 0.2);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            color: #34d399;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.2s ease;
+            z-index: 10;
+            text-decoration: none;
+        }
+
+        .icon-card:hover .download-btn {
+            opacity: 1;
+        }
+
+        .download-btn:hover {
+            background: rgba(52, 211, 153, 0.35);
+            border-color: rgba(52, 211, 153, 0.6);
+            transform: scale(1.12);
+        }
+
+        .download-btn:active {
+            transform: scale(0.95);
+        }
+
+        .icon-card img {
+            width: 28px;
+            height: 28px;
+            transition: all 0.2s ease;
+        }
+
+        .grid.size-sm .icon-card img { width: 20px; height: 20px; }
+        .grid.size-lg .icon-card img { width: 36px; height: 36px; }
+
+        .icon-card:hover img {
+            transform: scale(1.15);
+        }
+
+        .icon-name {
+            font-size: 10px;
+            color: #71717a;
+            text-align: center;
+            word-break: break-all;
+            line-height: 1.3;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .icon-card:hover .icon-name {
+            color: #a78bfa;
+        }
+
+        .icon-category {
+            font-size: 9px;
+            padding: 2px 8px;
+            background: rgba(96, 165, 250, 0.1);
+            border: 1px solid rgba(96, 165, 250, 0.12);
+            border-radius: 10px;
+            color: #60a5fa;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+            line-height: 1.4;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal {
+            background: #1c1c22;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 36px;
+            max-width: 480px;
+            width: 90%;
+            text-align: center;
+            animation: modalIn 0.25s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal img {
+            width: 72px;
+            height: 72px;
+            margin-bottom: 16px;
+        }
+
+        .modal h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #f4f4f5;
+        }
+
+        .modal .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 14px;
+        }
+
+        .modal .tag {
+            padding: 4px 12px;
+            background: rgba(167, 139, 250, 0.1);
+            border: 1px solid rgba(167, 139, 250, 0.15);
+            border-radius: 16px;
+            font-size: 12px;
+            color: #a78bfa;
+        }
+
+        .modal .cat-tag {
+            background: rgba(96, 165, 250, 0.1);
+            border-color: rgba(96, 165, 250, 0.15);
+            color: #60a5fa;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .modal .close-btn, .modal .dl-modal-btn {
+            padding: 9px 24px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: #a1a1aa;
+            font-size: 13px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .modal .dl-modal-btn {
+            background: rgba(52, 211, 153, 0.12);
+            border-color: rgba(52, 211, 153, 0.25);
+            color: #34d399;
+        }
+
+        .modal .dl-modal-btn:hover { background: rgba(52, 211, 153, 0.22); color: #6ee7b7; }
+        .modal .close-btn:hover { background: rgba(255,255,255,0.1); color: #e4e4e7; }
+
+        .copy-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #34d399;
+            color: #0f0f13;
+            padding: 10px 24px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 300;
+            pointer-events: none;
+        }
+
+        .copy-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 80px 20px;
+            color: #52525b;
+        }
+
+        .no-results span { font-size: 48px; display: block; margin-bottom: 16px; }
+
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .header { padding: 12px 16px; }
+            .grid { padding: 4px 12px 60px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-top">
+        <h1>Lucide Icons Gallery</h1>
+        <span class="count-badge" id="countBadge">1,745 icons</span>
+    </div>
+    <div class="controls">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search icons by name, tag, or category..." autofocus>
+        </div>
+        <div class="color-control">
+            <label>Color</label>
+            <input type="range" class="color-slider" id="colorSlider" min="0" max="360" value="0">
+            <div class="color-preview" id="colorPreview" style="background: hsl(0, 0%, 85%)"></div>
+            <button class="color-reset" id="colorReset" onclick="resetColor()">Reset</button>
+        </div>
+        <div class="size-controls">
+            <button class="size-btn" data-size="sm" onclick="setSize('sm')">S</button>
+            <button class="size-btn active" data-size="md" onclick="setSize('md')">M</button>
+            <button class="size-btn" data-size="lg" onclick="setSize('lg')">L</button>
+        </div>
+    </div>
+</div>
+
+<div class="app-layout">
+    <div class="sidebar">
+        <div class="sidebar-header">Categories</div>
+        <div class="sidebar-list" id="sidebarList"></div>
+    </div>
+    <div class="main-content">
+        <div class="results-info" id="resultsInfo"></div>
+        <div class="grid size-md" id="iconGrid"></div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+        <img id="modalIcon" src="" alt="">
+        <h2 id="modalName"></h2>
+        <div class="tags" id="modalTags"></div>
+        <div class="modal-actions">
+            <a class="dl-modal-btn" id="modalDownload" href="#" download>⬇ Download SVG</a>
+            <button class="close-btn" onclick="document.getElementById('modalOverlay').classList.remove('active')">Close</button>
+        </div>
+    </div>
+</div>
+
+<div class="copy-toast" id="copyToast">Downloaded!</div>
+
+<script>
+    const svgDir = './svg/';
+    let allIcons = [];
+    let activeCategory = null;
+    let currentHue = null;
+
+    async function loadIcons() {
+        const grid = document.getElementById('iconGrid');
+        grid.innerHTML = '<div class="no-results"><span>⏳</span>Loading icons...</div>';
+
+        try {
+            const resp = await fetch('./icons-catalog.md');
+            const text = await resp.text();
+            const lines = text.split('\n');
+            
+            for (const line of lines) {
+                if (line.startsWith('|') && !line.includes('---') && !line.includes('Icon Name')) {
+                    const parts = line.split('|').map(s => s.trim()).filter(s => s);
+                    if (parts.length >= 4) {
+                        const name = parts[1];
+                        const categories = parts[2];
+                        const tags = parts[3];
+                        if (name && name !== '#') {
+                            allIcons.push({
+                                name: name,
+                                categories: categories !== '-' ? categories : '',
+                                tags: tags !== '-' ? tags : ''
+                            });
+                        }
+                    }
+                }
+            }
+        } catch (e) {
+            console.error('Error loading catalog:', e);
+        }
+
+        buildSidebar();
+        applyFilters();
+        document.getElementById('countBadge').textContent = `${allIcons.length.toLocaleString()} icons`;
+    }
+
+    // --- Sidebar Categories ---
+    function buildSidebar() {
+        const catMap = {};
+        allIcons.forEach(icon => {
+            if (icon.categories) {
+                icon.categories.split(', ').forEach(c => {
+                    const cat = c.trim();
+                    if (cat) catMap[cat] = (catMap[cat] || 0) + 1;
+                });
+            }
+        });
+
+        const sorted = Object.entries(catMap).sort((a, b) => a[0].localeCompare(b[0]));
+        const sidebar = document.getElementById('sidebarList');
+        sidebar.innerHTML = '';
+
+        // "All" item
+        const allItem = document.createElement('div');
+        allItem.className = 'cat-item active';
+        allItem.innerHTML = `<span>All Icons</span><span class="cat-count">${allIcons.length}</span>`;
+        allItem.onclick = () => selectCategory(null);
+        allItem.dataset.cat = '__all__';
+        sidebar.appendChild(allItem);
+
+        sorted.forEach(([cat, count]) => {
+            const item = document.createElement('div');
+            item.className = 'cat-item';
+            item.innerHTML = `<span>${cat}</span><span class="cat-count">${count}</span>`;
+            item.onclick = () => selectCategory(cat);
+            item.dataset.cat = cat;
+            sidebar.appendChild(item);
+        });
+    }
+
+    function selectCategory(cat) {
+        activeCategory = cat;
+        document.querySelectorAll('.cat-item').forEach(el => {
+            el.classList.toggle('active',
+                (cat === null && el.dataset.cat === '__all__') ||
+                el.dataset.cat === cat
+            );
+        });
+        applyFilters();
+    }
+
+    // --- Filtering ---
+    function applyFilters() {
+        const query = document.getElementById('searchInput').value.toLowerCase().trim();
+        let filtered = allIcons;
+
+        if (activeCategory) {
+            filtered = filtered.filter(icon =>
+                icon.categories && icon.categories.split(', ').map(c => c.trim()).includes(activeCategory)
+            );
+        }
+
+        if (query) {
+            filtered = filtered.filter(icon =>
+                icon.name.includes(query) ||
+                icon.categories.toLowerCase().includes(query) ||
+                icon.tags.toLowerCase().includes(query)
+            );
+        }
+
+        renderIcons(filtered);
+    }
+
+    function renderIcons(icons) {
+        const grid = document.getElementById('iconGrid');
+        const info = document.getElementById('resultsInfo');
+        
+        if (icons.length === 0) {
+            grid.innerHTML = '<div class="no-results"><span>😔</span>No icons found. Try a different search.</div>';
+            info.textContent = '0 results';
+            return;
+        }
+
+        info.textContent = `Showing ${icons.length.toLocaleString()} icons` +
+            (activeCategory ? ` in "${activeCategory}"` : '');
+
+        grid.innerHTML = '';
+        const fragment = document.createDocumentFragment();
+
+        icons.forEach(icon => {
+            const card = document.createElement('div');
+            card.className = 'icon-card';
+            card.title = icon.name + (icon.categories ? '\nCategories: ' + icon.categories : '') + (icon.tags ? '\nTags: ' + icon.tags : '');
+            card.onclick = () => showModal(icon);
+
+            // Download as a direct <a> link — no fetch needed
+            const dlBtn = document.createElement('a');
+            dlBtn.className = 'download-btn';
+            dlBtn.innerHTML = '⬇';
+            dlBtn.title = 'Download ' + icon.name + '.svg';
+            dlBtn.href = svgDir + icon.name + '.svg';
+            dlBtn.download = icon.name + '.svg';
+            dlBtn.onclick = (e) => {
+                e.stopPropagation();
+                showToast('Downloaded ' + icon.name + '.svg');
+            };
+
+            const img = document.createElement('img');
+            img.src = svgDir + icon.name + '.svg';
+            img.alt = icon.name;
+            img.loading = 'lazy';
+            img.onerror = function() { this.style.opacity = '0.2'; };
+            applyIconColor(img);
+
+            const nameEl = document.createElement('div');
+            nameEl.className = 'icon-name';
+            nameEl.textContent = icon.name;
+
+            card.appendChild(dlBtn);
+            card.appendChild(img);
+            card.appendChild(nameEl);
+
+            if (icon.categories) {
+                const catEl = document.createElement('div');
+                catEl.className = 'icon-category';
+                catEl.textContent = icon.categories.split(', ')[0];
+                catEl.title = icon.categories;
+                card.appendChild(catEl);
+            }
+
+            fragment.appendChild(card);
+        });
+
+        grid.appendChild(fragment);
+    }
+
+    // --- Color Slider ---
+    function applyIconColor(img) {
+        if (currentHue !== null) {
+            // invert to white, then rotate hue and saturate
+            img.style.filter = `invert(1) sepia(1) saturate(5) hue-rotate(${currentHue}deg) brightness(1)`;
+        } else {
+            img.style.filter = 'invert(1) brightness(0.85)';
+        }
+    }
+
+    function updateAllIconColors() {
+        document.querySelectorAll('.icon-card img').forEach(img => applyIconColor(img));
+        // Also update modal icon if visible
+        const modalImg = document.getElementById('modalIcon');
+        if (modalImg.src) applyIconColor(modalImg);
+    }
+
+    document.getElementById('colorSlider').addEventListener('input', function() {
+        currentHue = parseInt(this.value);
+        const preview = document.getElementById('colorPreview');
+        preview.style.background = `hsl(${currentHue}, 80%, 60%)`;
+        updateAllIconColors();
+    });
+
+    function resetColor() {
+        currentHue = null;
+        document.getElementById('colorSlider').value = 0;
+        document.getElementById('colorPreview').style.background = 'hsl(0, 0%, 85%)';
+        updateAllIconColors();
+    }
+
+    // --- Modal ---
+    function showModal(icon) {
+        const modalImg = document.getElementById('modalIcon');
+        modalImg.src = svgDir + icon.name + '.svg';
+        applyIconColor(modalImg);
+        document.getElementById('modalName').textContent = icon.name;
+        
+        const dl = document.getElementById('modalDownload');
+        dl.href = svgDir + icon.name + '.svg';
+        dl.download = icon.name + '.svg';
+
+        const tagsContainer = document.getElementById('modalTags');
+        tagsContainer.innerHTML = '';
+
+        if (icon.categories) {
+            icon.categories.split(', ').forEach(cat => {
+                const tag = document.createElement('span');
+                tag.className = 'tag cat-tag';
+                tag.textContent = cat;
+                tagsContainer.appendChild(tag);
+            });
+        }
+
+        if (icon.tags) {
+            icon.tags.split(', ').forEach(t => {
+                const tag = document.createElement('span');
+                tag.className = 'tag';
+                tag.textContent = t;
+                tagsContainer.appendChild(tag);
+            });
+        }
+
+        document.getElementById('modalOverlay').classList.add('active');
+    }
+
+    function closeModal(e) {
+        if (e.target === document.getElementById('modalOverlay')) {
+            document.getElementById('modalOverlay').classList.remove('active');
+        }
+    }
+
+    function setSize(size) {
+        const grid = document.getElementById('iconGrid');
+        grid.className = 'grid size-' + size;
+        document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+        document.querySelector(`[data-size="${size}"]`).classList.add('active');
+    }
+
+    // Search
+    let searchTimeout;
+    document.getElementById('searchInput').addEventListener('input', function() {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => applyFilters(), 200);
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            document.getElementById('modalOverlay').classList.remove('active');
+        }
+        if (e.key === '/' && document.activeElement !== document.getElementById('searchInput')) {
+            e.preventDefault();
+            document.getElementById('searchInput').focus();
+        }
+    });
+
+    function showToast(msg) {
+        const toast = document.getElementById('copyToast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    loadIcons();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IUI — Icons, Templates & UI Kits</title>
+  <meta name="description"
+    content="IUI — a marketplace of pixel-perfect icons, templates and UI kits. Download instantly, no login required." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e11d48' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M3 3v18h18'/%3E%3Cpath d='m7 14 4-4 3 3 5-6'/%3E%3C/svg%3E" />
+</head>
+
+<body>
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#" class="brand" id="brandLink">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+            <path d="m2 17 10 5 10-5" />
+            <path d="m2 12 10 5 10-5" />
+          </svg>
+        </span>
+        <span class="brand-text" id="brandText">IUI</span>
+      </a>
+
+      <nav class="header-nav" id="headerNav">
+        <a href="#icons" class="nav-link">Icons</a>
+        <a href="#templates" class="nav-link">Templates</a>
+        <a href="#ui-kits" class="nav-link">UI Kits</a>
+        <a href="/api-docs.html" class="nav-link">API</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+        <button class="btn btn-ghost" id="loginBtn">Sign in</button>
+        <button class="avatar-btn hidden" id="avatarBtn" title="Account"><span id="avatarInitial">U</span></button>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="hero-bg">
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <div class="hero-grid"></div>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="hero-badge" id="heroBadge">Design assets for builders</span>
+        <h1 class="hero-title">
+          <span id="heroTitle">Beautiful icons, templates &amp; UI kits</span>
+          <span class="hero-highlight" id="heroHighlight">for every language</span>
+        </h1>
+        <p class="hero-subtitle" id="heroSubtitle">
+          A curated marketplace of pixel-perfect icons, ready-made templates and complete UI kits. Download instantly —
+          no login required.
+        </p>
+        <div class="hero-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input type="text" id="heroSearch" placeholder="Search 1,745+ icons…" autocomplete="off" />
+          <kbd>/</kbd>
+        </div>
+        <div class="hero-cta">
+          <a href="#icons" class="btn btn-primary" id="heroPrimary">Browse icons</a>
+          <a href="/api-docs.html" class="btn btn-outline" id="heroSecondary">View API</a>
+        </div>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="float-grid" id="floatGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ICON EXPLORER ================= -->
+  <section class="explorer" id="icons">
+    <div class="explorer-head">
+      <div>
+        <h2 class="section-title">Icons</h2>
+        <p class="section-sub" id="iconCountLabel">Loading icons…</p>
+      </div>
+    </div>
+
+    <div class="explorer-body">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="customizer">
+          <div class="customizer-head">
+            <h3>Customizer</h3>
+            <button class="icon-btn sm" id="resetCustomizer" title="Reset">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+            </button>
+          </div>
+          <label class="ctrl">
+            <span>Color</span>
+            <div class="color-row">
+              <input type="color" id="colorPick" value="#ffffff" />
+              <input type="text" id="colorHex" value="#ffffff" spellcheck="false" />
+            </div>
+          </label>
+          <label class="ctrl">
+            <span class="ctrl-label">Stroke width <em id="strokeVal">2px</em></span>
+            <input type="range" id="strokeRange" min="0.5" max="4" step="0.5" value="2" />
+          </label>
+          <label class="ctrl">
+            <span class="ctrl-label">Size <em id="sizeVal">24px</em></span>
+            <input type="range" id="sizeRange" min="16" max="96" step="4" value="24" />
+          </label>
+        </div>
+
+        <div class="cat-block">
+          <button class="cat-all active" data-cat="">All <span id="allCount"></span></button>
+          <div class="cat-title">Categories</div>
+          <div class="cat-list" id="catList"></div>
+        </div>
+      </aside>
+
+      <!-- Grid -->
+      <div class="grid-wrap">
+        <div class="grid-toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input type="text" id="gridSearch" placeholder="Search icons by name or tag…" autocomplete="off" />
+          </div>
+          <button class="menu-toggle sidebar-toggle" id="sidebarToggle" aria-label="Filters">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 6h16M7 12h10M10 18h4" />
+            </svg>
+            Filters
+          </button>
+        </div>
+        <div class="icon-grid" id="iconGrid"></div>
+        <div class="grid-empty hidden" id="gridEmpty">
+          <p>No icons match your search.</p>
+        </div>
+        <div class="load-more-wrap">
+          <button class="btn btn-outline hidden" id="loadMore">Load more</button>
+          <p class="grid-spinner hidden" id="gridSpinner">Loading…</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DYNAMIC SECTIONS (templates / ui kits) ================= -->
+  <div id="dynamicSections"></div>
+
+  <!-- ================= MARKETPLACE (sellable products with delivery) ================= -->
+  <div id="storeSections"></div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+            <path d="m2 17 10 5 10-5" />
+            <path d="m2 12 10 5 10-5" />
+          </svg></span>
+        <p id="footerText">IUI — free design assets for the whole world.</p>
+      </div>
+      <div class="footer-links" id="footerLinks"></div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> Jay Kakarla · Falconova.com. Icons based on Lucide (ISC License).</div>
+  </footer>
+
+  <!-- ================= ICON DETAIL MODAL ================= -->
+  <div class="modal-backdrop" id="iconModal">
+    <div class="modal icon-modal" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close-modal aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="im-preview">
+        <div class="im-canvas protected" id="imCanvas"></div>
+        <h3 id="imName">icon</h3>
+        <p id="imCats" class="im-cats"></p>
+        <button class="btn btn-primary btn-block" id="imDownload">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <path d="M7 10l5 5 5-5" />
+            <path d="M12 15V3" />
+          </svg>
+          Download ZIP (SVG · PNG · JPG · Code)
+        </button>
+      </div>
+      <div class="im-code">
+        <div class="code-tabs">
+          <button class="code-tab active" data-code="html">HTML</button>
+          <button class="code-tab" data-code="react">React</button>
+          <button class="code-tab" data-code="vue">Vue</button>
+        </div>
+        <pre class="code-block"><code id="imCode"></code></pre>
+        <button class="btn btn-outline btn-block" id="imCopy">Copy code</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PURCHASE / CHECKOUT POPUP ================= -->
+  <div class="modal-backdrop" id="buyModal">
+    <div class="modal buy-modal" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close-modal aria-label="Close"><svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg></button>
+      <div class="buy-head">
+        <div class="buy-canvas protected" id="buyCanvas"></div>
+        <div>
+          <h3 id="buyName">icon</h3>
+          <p class="buy-sub">Choose formats to license &amp; download</p>
+        </div>
+      </div>
+      <div class="buy-formats" id="buyFormats"></div>
+      <label class="buy-bundle" id="buyBundleRow">
+        <input type="checkbox" id="buyBundle" />
+        <span class="track"></span>
+        <span class="buy-bundle-label">Complete bundle — all formats <em id="buyBundleSave"></em></span>
+        <span class="buy-bundle-price" id="buyBundlePrice"></span>
+      </label>
+      <div class="buy-cust">
+        <input type="text" id="buyCustName" placeholder="Name (optional)" />
+        <input type="email" id="buyCustEmail" placeholder="Email for receipt" />
+      </div>
+      <div class="buy-foot">
+        <div class="buy-total"><span>Total</span><b id="buyTotal">$0.00</b></div>
+        <button class="btn btn-primary" id="buyPay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2" />
+            <path d="M2 10h20" />
+          </svg>
+          <span id="buyPayLabel">Pay &amp; download</span>
+        </button>
+      </div>
+      <p class="buy-note">🔒 Secure checkout. Files are watermark-free and licensed on payment.</p>
+    </div>
+  </div>
+
+  <!-- ================= LOGIN / REGISTER POPUP ================= -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal auth-modal" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close-modal aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="auth-head">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+            <path d="m2 17 10 5 10-5" />
+            <path d="m2 12 10 5 10-5" />
+          </svg></span>
+        <h3 id="authTitle">Welcome back</h3>
+        <p id="authSub">Sign in to your IUI account</p>
+      </div>
+      <form id="authForm" class="auth-form">
+        <div class="field" id="nameField" style="display:none">
+          <label>Name</label>
+          <input type="text" id="authName" placeholder="Your name" />
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="authEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="authPassword" placeholder="••••••••" required />
+        </div>
+        <p class="auth-error hidden" id="authError"></p>
+        <button type="submit" class="btn btn-primary btn-block" id="authSubmit">Sign in</button>
+      </form>
+      <p class="auth-switch">
+        <span id="authSwitchText">Don't have an account?</span>
+        <button type="button" id="authSwitch">Create one</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- ================= PROFILE POPUP ================= -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal profile-modal" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close-modal aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="profile-head">
+        <div class="profile-avatar" id="profileAvatar">U</div>
+        <h3 id="profileName">User</h3>
+        <p id="profileEmail">user@example.com</p>
+        <span class="profile-role" id="profileRole">Member</span>
+      </div>
+      <div class="profile-actions">
+        <a href="/admin.html" class="btn btn-outline btn-block hidden" id="profileAdminLink">Open Admin Panel</a>
+        <button class="btn btn-ghost btn-block" id="logoutBtn">Sign out</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/app.js"></script>
+</body>
+
+</html>

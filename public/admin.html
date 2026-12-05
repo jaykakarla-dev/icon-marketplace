@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IUI — Admin Control Center</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/admin.css" />
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e11d48' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M3 3v18h18'/%3E%3Cpath d='m7 14 4-4 3 3 5-6'/%3E%3C/svg%3E" />
+</head>
+
+<body>
+  <!-- ===== LOGIN GATE ===== -->
+  <div class="admin-login" id="adminLogin">
+    <form class="admin-login-card" id="adminLoginForm">
+      <div class="brand-mark" style="margin:0 auto 1rem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+          <path d="m2 17 10 5 10-5" />
+          <path d="m2 12 10 5 10-5" />
+        </svg>
+      </div>
+      <h1>IUI Admin</h1>
+      <p>Sign in to your control center</p>
+      <div class="field"><label>Email</label><input type="email" id="adminEmail" placeholder="Admin email"
+          autocomplete="username" required /></div>
+      <div class="field"><label>Password</label><input type="password" id="adminPassword" placeholder="Admin password"
+          autocomplete="current-password" required /></div>
+      <p class="auth-error hidden" id="adminError"></p>
+      <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+      <a href="/" class="admin-back">← Back to site</a>
+    </form>
+  </div>
+
+  <!-- ===== ADMIN APP ===== -->
+  <div class="admin-app hidden" id="adminApp">
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-brand">
+        <span class="brand-mark sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+            <path d="m2 17 10 5 10-5" />
+            <path d="m2 12 10 5 10-5" />
+          </svg></span>
+        <span>IUI Admin</span>
+      </div>
+      <nav class="admin-nav" id="adminNav">
+        <div class="nav-group">Overview</div>
+        <button class="admin-nav-item active" data-view="dashboard" data-ico="grid">Dashboard</button>
+        <button class="admin-nav-item" data-view="finance" data-ico="chart">Finance</button>
+        <button class="admin-nav-item" data-view="sales" data-ico="cart">Sales &amp; Orders</button>
+        <button class="admin-nav-item" data-view="analytics" data-ico="trend">Visitor Analytics</button>
+
+        <div class="nav-group">Catalog</div>
+        <button class="admin-nav-item" data-view="products" data-ico="box">Products</button>
+        <button class="admin-nav-item" data-view="iconpricing" data-ico="tag">Icon Pricing</button>
+        <button class="admin-nav-item" data-view="plans" data-ico="layers">SaaS Plans</button>
+        <button class="admin-nav-item" data-view="subscriptions" data-ico="money">Subscriptions</button>
+
+        <div class="nav-group">Engage</div>
+        <button class="admin-nav-item" data-view="forms" data-ico="form">Form Creator</button>
+        <button class="admin-nav-item" data-view="users" data-ico="users">Users</button>
+
+        <div class="nav-group">Website</div>
+        <button class="admin-nav-item" data-view="hero" data-ico="image">Hero Section</button>
+        <button class="admin-nav-item" data-view="sections" data-ico="rows">Sections</button>
+        <button class="admin-nav-item" data-view="branding" data-ico="brush">Branding</button>
+
+        <div class="nav-group">System</div>
+        <button class="admin-nav-item" data-view="settings" data-ico="cog">Settings</button>
+        <button class="admin-nav-item" data-view="api" data-ico="code">API Access</button>
+      </nav>
+      <div class="admin-sidebar-foot">
+        <button class="icon-btn" id="adminTheme" title="Toggle theme"><svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg></button>
+        <a href="/" class="btn btn-ghost" style="flex:1" target="_blank">View site</a>
+        <button class="btn btn-outline" id="adminLogout">Logout</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <button class="menu-toggle" id="adminMenuToggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg></button>
+        <h2 id="viewTitle">Dashboard</h2>
+        <div class="topbar-actions" id="topbarActions"></div>
+      </header>
+      <div class="admin-content" id="adminContent"><!-- views injected here --></div>
+    </main>
+  </div>
+
+  <!-- ===== GENERIC MODAL ===== -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal admin-modal" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close-modal aria-label="Close"><svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg></button>
+      <h3 id="modalTitle">Edit</h3>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/admin.js"></script>
+  <script src="/admin2.js"></script>
+</body>
+
+</html>

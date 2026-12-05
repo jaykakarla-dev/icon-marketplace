@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IUI — API Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .docs { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+    .docs h1 { font-size: 2.4rem; font-weight: 900; letter-spacing: -0.03em; margin-bottom: 0.5rem; }
+    .docs .lead { color: var(--text-dim); font-size: 1.1rem; margin-bottom: 2.5rem; }
+    .ep { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem 1.6rem; margin-bottom: 1.2rem; }
+    .ep-top { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
+    .method { font-size: 0.72rem; font-weight: 800; padding: 0.2rem 0.6rem; border-radius: 6px; background: var(--red-dim); color: var(--red); letter-spacing: 0.05em; }
+    .ep code.path { font-family: 'SF Mono','Consolas',monospace; font-size: 0.95rem; color: var(--text); }
+    .ep p { color: var(--text-dim); font-size: 0.92rem; }
+    .ep pre { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem; overflow: auto; margin-top: 0.9rem; }
+    .ep pre code { font-family: 'SF Mono','Consolas',monospace; font-size: 0.8rem; color: var(--text-dim); }
+    .back { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--text-dim); margin-bottom: 2rem; font-weight: 600; }
+    .back:hover { color: var(--red); }
+    .pill { display: inline-block; background: var(--red-dim); color: var(--red); font-weight: 700; font-size: 0.8rem; padding: 0.3rem 0.8rem; border-radius: 100px; margin-bottom: 1rem; }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e11d48' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M3 3v18h18'/%3E%3Cpath d='m7 14 4-4 3 3 5-6'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="docs">
+    <a href="/" class="back">← Back to IUI</a>
+    <span class="pill">Open API · No key required</span>
+    <h1>IUI API</h1>
+    <p class="lead">Connect any app to the IUI catalog. All endpoints are public. Icon downloads bundle SVG, PNG, JPG and ready-to-use code.</p>
+
+    <div class="ep">
+      <div class="ep-top"><span class="method">GET</span><code class="path">/api/icons</code></div>
+      <p>List and search icons. Query params: <code>q</code>, <code>category</code>, <code>page</code>, <code>limit</code>.</p>
+      <pre><code>curl "https://YOUR-DOMAIN/api/icons?q=arrow&limit=20"</code></pre>
+    </div>
+
+    <div class="ep">
+      <div class="ep-top"><span class="method">GET</span><code class="path">/api/categories</code></div>
+      <p>Every category with its icon count.</p>
+    </div>
+
+    <div class="ep">
+      <div class="ep-top"><span class="method">GET</span><code class="path">/api/icons/:name</code></div>
+      <p>Full metadata for a single icon plus inline SVG and React / Vue / HTML code snippets.</p>
+      <pre><code>curl "https://YOUR-DOMAIN/api/icons/activity"</code></pre>
+    </div>
+
+    <div class="ep">
+      <div class="ep-top"><span class="method">GET</span><code class="path">/api/icons/:name/svg</code></div>
+      <p>Raw SVG, usable directly as an <code>&lt;img&gt;</code> source or CDN. Optional: <code>color</code>, <code>stroke</code>, <code>size</code>.</p>
+      <pre><code>&lt;img src="https://YOUR-DOMAIN/api/icons/activity/svg?color=%23e11d48&amp;size=48" /&gt;</code></pre>
+    </div>
+
+    <div class="ep">
+      <div class="ep-top"><span class="method">GET</span><code class="path">/api/icons/:name/download</code></div>
+      <p>Download a ZIP pack (SVG + PNG + JPG + code). No login required. Optional: <code>color</code>, <code>stroke</code>.</p>
+      <pre><code>curl -OJ "https://YOUR-DOMAIN/api/icons/activity/download"</code></pre>
+    </div>
+
+    <div class="ep">
+      <div class="ep-top"><span class="method">GET</span><code class="path">/api/content</code></div>
+      <p>The full editable site content (hero, sections, branding, footer) as JSON.</p>
+    </div>
+
+    <div class="ep">
+      <div class="ep-top"><span class="method">POST</span><code class="path">/api/auth/register</code> · <code class="path">/api/auth/login</code></div>
+      <p>Optional customer accounts. Downloads never require an account.</p>
+    </div>
+  </div>
+</body>
+</html>

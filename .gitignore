@@ -1,0 +1,16 @@
+
+# Local dependencies, build output, configuration and credentials
+node_modules/
+dist/
+dist-test/
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+*.pem
+*.key
+*.pfx
+*.jks
+data/
+public/uploads/
